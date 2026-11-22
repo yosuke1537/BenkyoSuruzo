@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強するぞ | BenkyoSuruzo</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #1a2233;
+    --muted: #5b6472;
+    --accent: #0f9d8f;
+    --accent-dark: #0b7d72;
+    --amber: #f5a623;
+    --line: #e6e9ef;
+    --red: #c62828;
+    --green: #00c853;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1040px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+  /* アプリアイコン：赤・緑・赤の横ストライプ＋中央に黒の「勉」 */
+  .brand .dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(180deg, var(--red) 0%, var(--red) 25%, var(--green) 25%, var(--green) 75%, var(--red) 75%, var(--red) 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .brand .dot .mark {
+    color: #000;
+    font-size: 14px; font-weight: 900; line-height: 1;
+  }
+  .nav a.gh { font-size: .9rem; color: var(--muted); font-weight: 600; }
+  .nav a.gh:hover { color: var(--accent); }
+
+  .hero {
+    background: linear-gradient(160deg, #0c2f3a 0%, #0f4a4a 55%, #0f9d8f 130%);
+    color: #fff; text-align: center;
+    padding: 76px 20px 88px;
+  }
+  .badge {
+    display: inline-block; font-size: .82rem; font-weight: 700;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 20px;
+    letter-spacing: .04em;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: .01em; }
+  .hero .lead {
+    margin: 18px auto 0; max-width: 620px; font-size: 1.08rem;
+    color: rgba(255,255,255,.88);
+  }
+  .cta { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 12px;
+    font-weight: 700; font-size: .98rem; transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--amber); color: #2b2003; box-shadow: 0 8px 24px rgba(245,166,35,.35); }
+  .btn-ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  section { max-width: 1040px; margin: 0 auto; padding: 64px 20px; }
+  .sec-title { text-align: center; font-size: 1.7rem; font-weight: 800; }
+  .sec-sub { text-align: center; color: var(--muted); margin-top: 8px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 36px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px; box-shadow: 0 2px 10px rgba(20,30,50,.05);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(20,30,50,.1); }
+  .card .ico { font-size: 1.9rem; }
+  .card h3 { font-size: 1.12rem; margin: 14px 0 6px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 36px; }
+  .step { text-align: center; padding: 8px; }
+  .step .num {
+    width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 1.15rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 1.02rem; }
+  .step p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+  .shots { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 36px; }
+  .phone {
+    width: 190px; aspect-ratio: 9 / 19; border-radius: 28px;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgba(20,30,50,.14);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px; text-align: center; color: var(--muted); font-size: .82rem;
+    gap: 8px;
+  }
+  .phone .cam {
+    width: 44px; height: 5px; border-radius: 3px; background: #d8dde6; margin-bottom: 6px;
+  }
+  .phone .ph-ico { font-size: 2rem; }
+  .shot-label { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+
+  footer { border-top: 1px solid var(--line); background: #fff; padding: 28px 20px; text-align: center; color: var(--muted); font-size: .86rem; }
+  footer a { color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 56px 18px 64px; }
+    .phone { width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"><span class="mark">勉</span></span> 勉強するぞ</div>
+    <a class="gh" href="https://github.com/yosuke1537/BenkyoSuruzo" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="badge">Android アプリ</span>
+  <h1>勉強するぞ</h1>
+  <p class="lead">アプリを使いながら、外国語が身につく。<br>学びたい言語のテキストを抽出して学習をサポートします。</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#download">ダウンロード</a>
+    <a class="btn btn-ghost" href="#features">特徴を見る</a>
+  </div>
+</div>
+
+<section id="features">
+  <h2 class="sec-title">主な機能</h2>
+  <p class="sec-sub">学びたい言語に集中できる、シンプルな機能です。</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🌏</div><h3>多言語フィルタ</h3><p>中国語・日本語・韓国語・英語から、学びたい言語のテキストだけを抽出します。</p></div>
+    <div class="card"><div class="ico">🎭</div><h3>マスク機能</h3><p>画面のテキストをマスク表示。見せたくない文字を自由に隠せます。</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2 class="sec-title">使い方</h2>
+  <p class="sec-sub">2ステップで学習をはじめられます。</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>アプリを設定</h3><p>アクセシビリティと設定画面をオンにします。</p></div>
+    <div class="step"><div class="num">2</div><h3>学びたいアプリを開く</h3><p>HelloChinese など、教材アプリを開くだけ。</p></div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <h2 class="sec-title">操作イメージ</h2>
+  <p class="sec-sub">※ スクリーンショットは準備中です（実機画像に差し替えます）。</p>
+  <div class="shots">
+    <div>
+      <div class="phone"><div class="cam"></div><div class="ph-ico">📱</div>ホーム画面<br><span style="font-size:.72rem">（準備中）</span></div>
+      <div class="shot-label">ホーム</div>
+    </div>
+    <div>
+      <div class="phone"><div class="cam"></div><div class="ph-ico">🌏</div>フィルタ画面<br><span style="font-size:.72rem">（準備中）</span></div>
+      <div class="shot-label">多言語フィルタ</div>
+    </div>
+    <div>
+      <div class="phone"><div class="cam"></div><div class="ph-ico">🎭</div>マスク画面<br><span style="font-size:.72rem">（準備中）</span></div>
+      <div class="shot-label">マスク機能</div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="text-align:center;">
+  <h2 class="sec-title">ダウンロード</h2>
+  <p class="sec-sub" style="margin-bottom:24px;">現在は準備中です。リリースをお待ちください。</p>
+  <a class="btn btn-primary" href="https://github.com/yosuke1537/BenkyoSuruzo/releases" target="_blank" rel="noopener">GitHub Releases を見る ↗</a>
+</section>
+
+<footer>
+  <p>© 2026 BenkyoSuruzo（勉強するぞ） — <a href="https://github.com/yosuke1537/BenkyoSuruzo" target="_blank" rel="noopener">ソースコード（GitHub）</a></p>
+</footer>
+
+</body>
+</html>
