@@ -27,6 +27,8 @@
   /* ヒーロー */
   .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
         color:#fff;text-align:center;padding:64px 20px 56px}
+  .hero .app-icon{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 18px;
+                  box-shadow:0 10px 26px rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.9)}
   .hero h1{font-size:2.2rem;letter-spacing:.04em;margin-bottom:12px}
   .hero .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;
              padding:4px 16px;font-size:.85rem;margin-bottom:20px}
@@ -161,6 +163,7 @@
 
   <!-- ヒーロー -->
   <header class="hero">
+    <img class="app-icon" src="app-icon.png" alt="勉強するぞ アプリアイコン" width="96" height="96">
     <span class="tag" data-i18n="heroTag"></span>
     <h1 data-i18n="heroTitle"></h1>
     <p data-i18n="heroSub"></p>
