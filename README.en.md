@@ -69,6 +69,11 @@ This app is provided to support personal language learning.
 - This app is provided AS-IS, with no warranty of completeness, continuity, or fitness
   for a particular purpose.
 
+## Feedback & Questions
+
+- Bug reports & feature requests: [Issues](https://github.com/yosuke1537/BenkyoSuruzo/issues)
+- Thoughts, questions & discussion: [Discussions](https://github.com/yosuke1537/BenkyoSuruzo/discussions)
+
 ## License
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](LICENSE) file
 for the full text.

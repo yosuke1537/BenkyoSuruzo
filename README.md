@@ -66,6 +66,11 @@ Android 向けの語学学習サポートアプリです。
 - 本アプリは現状のまま（AS-IS）で提供され、動作の完全性・継続性・特定目的への適合性に
   ついて、いかなる保証も行いません。
 
+## フィードバック・質問
+
+- バグ報告・機能要望: [Issues](https://github.com/yosuke1537/BenkyoSuruzo/issues)
+- 感想・質問・ディスカッション: [Discussions](https://github.com/yosuke1537/BenkyoSuruzo/discussions)
+
 ## ライセンス
 本プロジェクトは **Apache License 2.0** の下で公開されています。全文は [LICENSE](LICENSE)
 ファイルを参照してください。
