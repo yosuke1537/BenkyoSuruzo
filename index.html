@@ -4,20 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="_UWuCI0p6YdWSlK03aUBampmdOvs5Cr5lYBmmLo18Yc" />
-<title>勉強するぞ — 答えを隠して、ちゃんと覚える</title>
-<meta name="description" content="勉強するぞは、覚えたい英文や単語を緑のマーカーでなぞり、赤い半透明シートで隠して「覚えたか」を確認できる暗記・学習アプリです。">
+<title>勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ</title>
+<meta name="description" content="勉強するぞは、学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリです。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。">
 <link rel="canonical" href="https://yosuke1537.github.io/BenkyoSuruzo/">
 <link rel="icon" type="image/png" href="app-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="勉強するぞ">
-<meta property="og:title" content="勉強するぞ — 答えを隠して、ちゃんと覚える">
-<meta property="og:description" content="覚えたい英文や単語を緑のマーカーでなぞり、赤いシートで隠して「覚えたか」を確認できる暗記アプリ。">
+<meta property="og:title" content="勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ">
+<meta property="og:description" content="勉強するぞは、学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリです。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。">
 <meta property="og:url" content="https://yosuke1537.github.io/BenkyoSuruzo/">
 <meta property="og:image" content="https://yosuke1537.github.io/BenkyoSuruzo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="勉強するぞ アプリアイコン">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="勉強するぞ — 答えを隠して、ちゃんと覚える">
-<meta name="twitter:description" content="覚えたい英文や単語を緑のマーカーでなぞり、赤いシートで隠して「覚えたか」を確認できる暗記アプリ。">
+<meta name="twitter:title" content="勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ">
+<meta name="twitter:description" content="勉強するぞは、学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリです。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。">
 <meta name="twitter:image" content="https://yosuke1537.github.io/BenkyoSuruzo/og-image.png">
 <script type="application/ld+json">
 {
@@ -26,9 +29,14 @@
   "name": "勉強するぞ",
   "operatingSystem": "Android",
   "applicationCategory": "EducationalApplication",
-  "description": "覚えたい英文や単語を緑のマーカーでなぞり、赤い半透明シートで隠して「覚えたか」を確認できる暗記・学習アプリ。",
+  "description": "学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリ。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。",
   "image": "https://yosuke1537.github.io/BenkyoSuruzo/og-image.png",
   "url": "https://yosuke1537.github.io/BenkyoSuruzo/",
+  "downloadUrl": "https://github.com/yosuke1537/BenkyoSuruzo/releases",
+  "softwareVersion": "1.0",
+  "author": { "@type": "Person", "name": "yosuke1537", "url": "https://github.com/yosuke1537" },
+  "screenshot": "https://yosuke1537.github.io/BenkyoSuruzo/og-image.png",
+  "featureList": ["タップで文字を隠す", "単語・文章単位のマスク", "対象アプリの指定", "多言語除外設定"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
 }
 </script>
@@ -192,10 +200,10 @@
   <!-- ヒーロー -->
   <header class="hero">
     <img class="app-icon" src="app-icon.png" alt="勉強するぞ アプリアイコン" width="96" height="96">
-    <span class="tag" data-i18n="heroTag"></span>
-    <h1 data-i18n="heroTitle"></h1>
-    <p data-i18n="heroSub"></p>
-    <a class="btn" data-i18n="heroCta" href="https://github.com/yosuke1537/BenkyoSuruzo"></a>
+    <span class="tag" data-i18n="heroTag">Android アプリ・無料</span>
+    <h1 data-i18n="heroTitle">勉強するぞ</h1>
+    <p data-i18n="heroSub">勉強アプリの画面の文字を、指でトンと隠すだけ。ちゃんと覚えているか、その場でチェックできます。</p>
+    <a class="btn" data-i18n="heroCta" href="https://github.com/yosuke1537/BenkyoSuruzo">アプリを見る / ダウンロード</a>
 
     <!-- ヒーロー内デモ -->
     <div class="hero-demo">
@@ -234,7 +242,7 @@
   <section>
     <div class="wrap">
       <div class="pain">
-        <p><strong data-i18n="painStrong"></strong><br><span data-i18n="painText"></span></p>
+        <p><strong data-i18n="painStrong">「答えが目に入ってしまって、覚えられているか分からない」</strong><br><span data-i18n="painText">単語帳や学習アプリで、つい答えをチラ見してしまう…そんな経験はありませんか？</span></p>
       </div>
     </div>
   </section>
@@ -242,17 +250,17 @@
   <!-- 機能 -->
   <section style="padding-top:0">
     <div class="wrap">
-      <h2 data-i18n="featuresTitle"></h2>
-      <p class="lead" data-i18n="featuresLead"></p>
+      <h2 data-i18n="featuresTitle">できること</h2>
+      <p class="lead" data-i18n="featuresLead">いつもの学習アプリを、そのまま使えます</p>
       <div class="grid">
         <div class="card"><div class="ico">👆</div>
-          <h3 data-i18n="f1t"></h3><p data-i18n="f1p"></p></div>
+          <h3 data-i18n="f1t">タップで隠す・戻す</h3><p data-i18n="f1p">隠したい文字をタップすると緑の帯で隠れ、もう一度タップすると元に戻ります。</p></div>
         <div class="card"><div class="ico">📝</div>
-          <h3 data-i18n="f2t"></h3><p data-i18n="f2p"></p></div>
+          <h3 data-i18n="f2t">単語ごと／文章ごと</h3><p data-i18n="f2p">隠す単位を「単語」か「文章」から選べます。練習内容に合わせて切り替え。</p></div>
         <div class="card"><div class="ico">🌐</div>
-          <h3 data-i18n="f3t"></h3><p data-i18n="f3p"></p></div>
+          <h3 data-i18n="f3t">隠したくない言語は残す</h3><p data-i18n="f3p">母語やメニューの文字など、隠したくない言語を除外できます。</p></div>
         <div class="card"><div class="ico">📱</div>
-          <h3 data-i18n="f4t"></h3><p data-i18n="f4p"></p></div>
+          <h3 data-i18n="f4t">使うアプリを選べる</h3><p data-i18n="f4p">ボタンを表示するアプリを指定できるので、学習中だけ邪魔になりません。</p></div>
       </div>
     </div>
   </section>
@@ -260,12 +268,12 @@
   <!-- 使い方 -->
   <section style="padding-top:0">
     <div class="wrap">
-      <h2 data-i18n="stepsTitle"></h2>
-      <p class="lead" data-i18n="stepsLead"></p>
+      <h2 data-i18n="stepsTitle">使い方は 3 ステップ</h2>
+      <p class="lead" data-i18n="stepsLead">設定は最初の一度だけ</p>
       <div class="steps">
-        <div class="step"><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></div>
-        <div class="step"><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></div>
-        <div class="step"><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></div>
+        <div class="step"><h3 data-i18n="s1t">アプリを入れる</h3><p data-i18n="s1p">インストール後、画面の文字を読み取るための許可を与えます。</p></div>
+        <div class="step"><h3 data-i18n="s2t">勉強アプリを開く</h3><p data-i18n="s2p">いつも使っている単語アプリやテキストを開きます。</p></div>
+        <div class="step"><h3 data-i18n="s3t">「遮」を押してタップ</h3><p data-i18n="s3p">画面に出る「遮」ボタンを押し、隠したい文字をタップするだけ。</p></div>
       </div>
     </div>
   </section>
@@ -273,15 +281,15 @@
   <!-- FAQ -->
   <section style="padding-top:0">
     <div class="wrap">
-      <h2 data-i18n="faqTitle"></h2>
-      <p class="lead" data-i18n="faqLead"></p>
+      <h2 data-i18n="faqTitle">よくある質問</h2>
+      <p class="lead" data-i18n="faqLead">はじめての方向けの疑問にお答えします</p>
       <div class="faq-list">
-        <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
-        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
-        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
-        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
-        <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
-        <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+        <details><summary data-i18n="q1">無料ですか？</summary><p data-i18n="a1">はい、無料です。オープンソース（Apache License 2.0）で公開されています。</p></details>
+        <details><summary data-i18n="q2">どんなアプリで使えますか？</summary><p data-i18n="a2">画面に文字が表示されるアプリなら基本的に使えます。ボタンを表示するアプリを指定できるので、学習アプリを開いているときだけ表示できます。</p></details>
+        <details><summary data-i18n="q3">対応しているAndroidのバージョンは？</summary><p data-i18n="a3">Android 8.0（API 26）以上に対応しています。</p></details>
+        <details><summary data-i18n="q4">ボタンが邪魔なときは？</summary><p data-i18n="a4">フローティングボタンはドラッグで移動でき、位置は端末に記憶されます。対象アプリを絞れば、普段は表示されません。</p></details>
+        <details><summary data-i18n="q5">個人情報は大丈夫？</summary><p data-i18n="a5">画面の文字を読み取る許可（アクセシビリティ）を使います。パスワードや個人情報が表示された画面では使わないでください。</p></details>
+        <details><summary data-i18n="q6">隠す単位は変えられますか？</summary><p data-i18n="a6">はい。「単語ごと」「文章ごと」を切り替えられ、隠したくない言語も除外できます。</p></details>
       </div>
     </div>
   </section>
@@ -290,8 +298,8 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="note">
-        <strong data-i18n="noteTitle"></strong>
-        <span data-i18n="noteText"></span>
+        <strong data-i18n="noteTitle">ご利用にあたって</strong>
+        <span data-i18n="noteText">このアプリは、画面に表示された文字を読み取る許可（アクセシビリティ）を使います。個人情報やパスワードなど、見せたくない情報が表示された画面では使わないでください。対応環境は Android 8.0 以上です。</span>
       </div>
     </div>
   </section>
@@ -300,22 +308,22 @@
   <section>
     <div class="wrap">
       <div class="cta">
-        <h2 data-i18n="ctaTitle"></h2>
-        <p data-i18n="ctaText"></p>
-        <a class="btn" data-i18n="ctaBtn" href="https://github.com/yosuke1537/BenkyoSuruzo"></a>
+        <h2 data-i18n="ctaTitle">今日から、答えを隠して勉強しよう</h2>
+        <p data-i18n="ctaText">無料・オープンソース（Apache License 2.0）</p>
+        <a class="btn" data-i18n="ctaBtn" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub で見る</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <span data-i18n="footText"></span>
-    <a data-i18n="footLink" href="https://github.com/yosuke1537/BenkyoSuruzo"></a>
+    <span data-i18n="footText">勉強するぞ — </span>
+    <a data-i18n="footLink" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub リポジトリ</a>
   </footer>
 
 <script>
 const I18N = {
   ja: {
-    pageTitle:"勉強するぞ — 答えを隠して、ちゃんと覚える",
+    pageTitle:"勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ",
     heroTag:"Android アプリ・無料",
     heroTitle:"勉強するぞ",
     heroSub:"勉強アプリの画面の文字を、指でトンと隠すだけ。ちゃんと覚えているか、その場でチェックできます。",

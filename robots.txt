@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yosuke1537.github.io/BenkyoSuruzo/sitemap.xml
