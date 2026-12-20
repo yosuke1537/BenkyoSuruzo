@@ -7,6 +7,12 @@
 <title>勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ</title>
 <meta name="description" content="勉強するぞは、学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリです。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。">
 <link rel="canonical" href="https://yosuke1537.github.io/BenkyoSuruzo/">
+<link rel="alternate" hreflang="ja" href="https://yosuke1537.github.io/BenkyoSuruzo/">
+<link rel="alternate" hreflang="en" href="https://yosuke1537.github.io/BenkyoSuruzo/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yosuke1537.github.io/BenkyoSuruzo/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yosuke1537.github.io/BenkyoSuruzo/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://yosuke1537.github.io/BenkyoSuruzo/">
+
 <link rel="icon" type="image/png" href="app-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="勉強するぞ">
@@ -17,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="勉強するぞ アプリアイコン">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="ja">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ">
 <meta name="twitter:description" content="勉強するぞは、学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリです。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。">
@@ -321,6 +327,7 @@
   </footer>
 
 <script>
+const PAGE_LANG = "ja";
 const I18N = {
   ja: {
     pageTitle:"勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ",
@@ -488,7 +495,8 @@ function setLang(lang){
     const key = el.dataset.i18n;
     if(dict[key] !== undefined) el.textContent = dict[key];
   });
-  document.querySelectorAll(".langbar button").forEach(b => {
+  const LANG_HREF = { ja: "/BenkyoSuruzo/", en: "/BenkyoSuruzo/en/", zh: "/BenkyoSuruzo/zh/", "zh-TW": "/BenkyoSuruzo/zh-TW/" };
+document.querySelectorAll(".langbar button").forEach(b => {
     b.classList.toggle("active", b.dataset.lang === lang);
   });
   if(window.__demoRender) window.__demoRender();
@@ -496,7 +504,7 @@ function setLang(lang){
 }
 
 document.querySelectorAll(".langbar button").forEach(b => {
-  b.addEventListener("click", () => setLang(b.dataset.lang));
+  b.addEventListener("click", () => { window.location.href = LANG_HREF[b.dataset.lang]; });
 });
 
 /* ===== デモアニメーション制御 ===== */
@@ -656,23 +664,7 @@ document.querySelectorAll(".langbar button").forEach(b => {
   schedule();
 })();
 
-// 初期言語: 保存値 → ブラウザ言語 → 日本語
-(function init(){
-  let saved = null;
-  try { saved = localStorage.getItem("benkyo_lang"); } catch(e) {}
-  if(saved && I18N[saved]){ setLang(saved); return; }
-
-  const nav = (navigator.language || "ja").toLowerCase();
-  let guess = "ja";
-  if(nav.startsWith("zh")){
-    const isTrad = nav.includes("hant") || nav.startsWith("zh-tw") ||
-                   nav.startsWith("zh-hk") || nav.startsWith("zh-mo");
-    guess = isTrad ? "zh-TW" : "zh";
-  } else if(nav.startsWith("en")){
-    guess = "en";
-  }
-  setLang(guess);
-})();
+setLang(PAGE_LANG);
 </script>
 </body>
 </html>

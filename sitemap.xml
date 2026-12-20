@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yosuke1537.github.io/BenkyoSuruzo/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yosuke1537.github.io/BenkyoSuruzo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yosuke1537.github.io/BenkyoSuruzo/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yosuke1537.github.io/BenkyoSuruzo/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yosuke1537.github.io/BenkyoSuruzo/zh-TW/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yosuke1537.github.io/BenkyoSuruzo/"/>
   </url>
+  <url><loc>https://yosuke1537.github.io/BenkyoSuruzo/en/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://yosuke1537.github.io/BenkyoSuruzo/zh/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://yosuke1537.github.io/BenkyoSuruzo/zh-TW/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
