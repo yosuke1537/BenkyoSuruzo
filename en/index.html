@@ -191,6 +191,15 @@
   .cta .btn{background:var(--green);color:#fff}
   footer{text-align:center;font-size:.8rem;color:var(--muted);padding:32px 20px}
   footer a{color:var(--green-dark)}
+
+  /* 練習問題 */
+  .practice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .practice-item{background:#fff;border:1px solid #e5eaef;border-radius:var(--radius);padding:20px 18px;box-shadow:0 2px 12px rgba(31,41,51,.06);text-align:left}
+  .practice-week{font-size:.72rem;font-weight:800;color:var(--green);letter-spacing:.04em;margin-bottom:8px}
+  .practice-sentence{font-size:1.02rem;line-height:1.95;color:var(--ink)}
+  .practice-hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .practice-cta{margin-top:28px;text-align:center}
+  .practice-cta p{color:var(--muted);margin-bottom:16px;max-width:560px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -284,7 +293,40 @@
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- 練習問題 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>This Month's Practice</h2>
+    <p class="lead">Tap the words to hide them and test your memory.</p>
+    <div class="practice-list">
+      <div class="practice-item">
+        <div class="practice-week">Week 1</div>
+        <p class="practice-sentence">你好，我叫<span class="demo-word" data-word>小明</span>。</p>
+        <p class="practice-hint">Hint: Hello, my name is Xiaoming.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-week">Week 2</div>
+        <p class="practice-sentence">我<span class="demo-word" data-word>每天</span>七点起床。</p>
+        <p class="practice-hint">Hint: I get up at seven every day.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-week">Week 3</div>
+        <p class="practice-sentence">这个苹果很<span class="demo-word" data-word>好吃</span>。</p>
+        <p class="practice-hint">Hint: This apple is delicious.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-week">Week 4</div>
+        <p class="practice-sentence">谢谢你的<span class="demo-word" data-word>帮助</span>。</p>
+        <p class="practice-hint">Hint: Thank you for your help.</p>
+      </div>
+    </div>
+    <div class="practice-cta">
+      <p>Just like this demo, install the app to hide text and test your memory on any study app.</p>
+      <a class="btn" href="https://github.com/yosuke1537/BenkyoSuruzo">Download the app</a>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
   <section style="padding-top:0">
     <div class="wrap">
       <h2 data-i18n="faqTitle">FAQ</h2>
@@ -665,6 +707,12 @@ document.querySelectorAll(".langbar button").forEach(b => {
 })();
 
 setLang(PAGE_LANG);
+</script>
+
+<script>
+document.querySelectorAll(".practice-sentence [data-word]").forEach(w => {
+  w.addEventListener("click", () => w.classList.toggle("masked"));
+});
 </script>
 </body>
 </html>
