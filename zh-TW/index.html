@@ -299,24 +299,24 @@
     <h2>本月的練習題</h2>
     <p class="lead">點擊單詞將其隱藏，檢測一下是否記住。</p>
     <div class="practice-list">
-      <div class="practice-item">
+      <div class="practice-item" data-week="1">
         <div class="practice-week">第1週</div>
-        <p class="practice-sentence">私は<span class="demo-word" data-word>学生</span>です。</p>
+        <p class="practice-sentence">私は<span class="demo-word masked" data-word>学生</span>です。</p>
         <p class="practice-hint">譯文：我是學生。</p>
       </div>
-      <div class="practice-item">
+      <div class="practice-item" data-week="2">
         <div class="practice-week">第2週</div>
-        <p class="practice-sentence">毎朝コーヒーを<span class="demo-word" data-word>飲みます</span>。</p>
+        <p class="practice-sentence">毎朝コーヒーを<span class="demo-word masked" data-word>飲みます</span>。</p>
         <p class="practice-hint">譯文：每天早上喝咖啡。</p>
       </div>
-      <div class="practice-item">
+      <div class="practice-item" data-week="3">
         <div class="practice-week">第3週</div>
-        <p class="practice-sentence">これは<span class="demo-word" data-word>私の</span>本です。</p>
+        <p class="practice-sentence">これは<span class="demo-word masked" data-word>私の</span>本です。</p>
         <p class="practice-hint">譯文：這是我的書。</p>
       </div>
-      <div class="practice-item">
+      <div class="practice-item" data-week="4">
         <div class="practice-week">第4週</div>
-        <p class="practice-sentence">週末に東京へ<span class="demo-word" data-word>行きます</span>。</p>
+        <p class="practice-sentence">週末に東京へ<span class="demo-word masked" data-word>行きます</span>。</p>
         <p class="practice-hint">譯文：週末去東京。</p>
       </div>
     </div>
@@ -710,8 +710,15 @@ setLang(PAGE_LANG);
 </script>
 
 <script>
-document.querySelectorAll(".practice-sentence [data-word]").forEach(w => {
-  w.addEventListener("click", () => w.classList.toggle("masked"));
+(function(){
+  var day = new Date().getDate();
+  var currentWeek = Math.min(Math.floor((day - 1) / 7) + 1, 4);
+  document.querySelectorAll(".practice-item").forEach(function(el){
+    el.style.display = (parseInt(el.dataset.week, 10) === currentWeek) ? "" : "none";
+  });
+})();
+document.querySelectorAll(".practice-sentence [data-word]").forEach(function(w){
+  w.addEventListener("click", function(){ w.classList.toggle("masked"); });
 });
 </script>
 </body>
