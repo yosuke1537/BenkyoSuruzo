@@ -200,6 +200,13 @@
   .practice-hint{font-size:.85rem;color:var(--muted);margin-top:10px}
   .practice-cta{margin-top:28px;text-align:center}
   .practice-cta p{color:var(--muted);margin-bottom:16px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* ダウンロード */
+  .install-guide{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:0 2px 12px rgba(31,41,51,.06);text-align:left;max-width:640px;margin:0 auto}
+  .install-guide h3{font-size:1.05rem;margin:18px 0 8px;color:var(--ink)}
+  .install-guide ol,.install-guide ul{margin:0 0 8px 22px;color:var(--ink)}
+  .install-guide li{margin:6px 0;font-size:.92rem;line-height:1.7}
+  .install-guide a{color:var(--green-dark)}
 </style>
 </head>
 <body>
@@ -363,7 +370,35 @@
     </div>
   </section>
 
-  <footer>
+  <!-- ダウンロード -->
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <h2>下載與安裝</h2>
+    <p class="lead">支援 Android 8.0 及以上的手機，無需技術知識。</p>
+    <div style="text-align:center;margin:22px 0 28px">
+      <a class="btn" href="https://github.com/yosuke1537/BenkyoSuruzo/releases/download/v0.1.0/app-arm64-v8a-release.apk">下載 APK</a>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:12px">舊機型（32位元）請使用 <a href="https://github.com/yosuke1537/BenkyoSuruzo/releases/download/v0.1.0/app-armeabi-v7a-release.apk">此版本（armeabi-v7a）</a></p>
+    </div>
+    <div class="install-guide">
+      <h3>安裝步驟</h3>
+      <ol>
+      <li>點擊上方按鈕下載 APK。</li>
+      <li>點擊下載完成的檔案（可從通知列，或「檔案」應用程式的「下載」資料夾開啟）。</li>
+      <li>若出現「允許安裝未知應用程式」，請允許。</li>
+      <li>點擊「安裝」即可完成。</li>
+      </ol>
+      <h3>注意事項</h3>
+      <ul>
+      <li>需要 Android 8.0（API 26）及以上。</li>
+      <li>首次啟動時會請求「無障礙」權限（用於隱藏螢幕文字）。</li>
+      <li>請勿在顯示密碼或個人資訊的畫面上使用。</li>
+      <li>若三星的「自動封鎖程式（Auto Blocker）」已開啟，安裝可能會被封鎖，請在設定中暫時關閉。</li>
+      <li>Google Play Protect 可能提示「未知應用程式」，但本應用程式為開源軟體（Apache License 2.0），原始碼已在 GitHub 公開。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>
     <span data-i18n="footText">勉強するぞ — </span>
     <a data-i18n="footLink" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub 儲存庫</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/issues">Issues</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/discussions">💬 意見回饋</a>
   </footer>

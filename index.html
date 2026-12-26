@@ -200,6 +200,13 @@
   .practice-hint{font-size:.85rem;color:var(--muted);margin-top:10px}
   .practice-cta{margin-top:28px;text-align:center}
   .practice-cta p{color:var(--muted);margin-bottom:16px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* ダウンロード */
+  .install-guide{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:0 2px 12px rgba(31,41,51,.06);text-align:left;max-width:640px;margin:0 auto}
+  .install-guide h3{font-size:1.05rem;margin:18px 0 8px;color:var(--ink)}
+  .install-guide ol,.install-guide ul{margin:0 0 8px 22px;color:var(--ink)}
+  .install-guide li{margin:6px 0;font-size:.92rem;line-height:1.7}
+  .install-guide a{color:var(--green-dark)}
 </style>
 </head>
 <body>
@@ -363,7 +370,35 @@
     </div>
   </section>
 
-  <footer>
+  <!-- ダウンロード -->
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <h2>ダウンロードとインストール</h2>
+    <p class="lead">Android 8.0 以上のスマホで使えます。技術の知識は不要です。</p>
+    <div style="text-align:center;margin:22px 0 28px">
+      <a class="btn" href="https://github.com/yosuke1537/BenkyoSuruzo/releases/download/v0.1.0/app-arm64-v8a-release.apk">APK をダウンロード</a>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:12px">古い端末（32bit）の方は <a href="https://github.com/yosuke1537/BenkyoSuruzo/releases/download/v0.1.0/app-armeabi-v7a-release.apk">こちら（armeabi-v7a）</a></p>
+    </div>
+    <div class="install-guide">
+      <h3>インストール手順</h3>
+      <ol>
+      <li>上のボタンから APK をダウンロードします。</li>
+      <li>ダウンロードしたファイルをタップします（画面の通知、または「ファイル」アプリの「ダウンロード」フォルダ）。</li>
+      <li>「提供元不明のアプリを許可」と表示されたら許可します。</li>
+      <li>「インストール」をタップして完了です。</li>
+      </ol>
+      <h3>注意事項</h3>
+      <ul>
+      <li>Android 8.0（API 26）以上が必要です。</li>
+      <li>初回起動時に「アクセシビリティ」の許可を求められます（画面の文字を隠すために使います）。</li>
+      <li>パスワードや個人情報が表示された画面では使わないでください。</li>
+      <li>Samsung の「自動ブロッカー（Auto Blocker）」が有効だとインストールがブロックされる場合があります。その場合は設定から一時的にOFFにしてください。</li>
+      <li>Google Play Protect が「不明なアプリ」と警告することがありますが、本アプリはオープンソース（Apache License 2.0）で、ソースコードは GitHub で公開されています。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>
     <span data-i18n="footText">勉強するぞ — </span>
     <a data-i18n="footLink" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub リポジトリ</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/issues">Issues</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/discussions">💬 フィードバック</a>
   </footer>
