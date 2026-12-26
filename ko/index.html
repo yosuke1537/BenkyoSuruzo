@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="_UWuCI0p6YdWSlK03aUBampmdOvs5Cr5lYBmmLo18Yc" />
+<title>勉強するぞ｜답을 숨기고 암기 확인 — 무료 Android 학습 앱</title>
+<meta name="description" content="勉強するぞ는 학습 앱의 영문이나 단어를 탭으로 숨겨 암기 확인을 할 수 있는 무료 Android 앱입니다. 빨간 시트처럼 답을 숨기고, 단어·문장 단위로 외웠는지 확인할 수 있습니다. 오픈소스.">
+<link rel="canonical" href="https://yosuke1537.github.io/BenkyoSuruzo/ko/">
+<link rel="alternate" hreflang="ja" href="https://yosuke1537.github.io/BenkyoSuruzo/">
+<link rel="alternate" hreflang="en" href="https://yosuke1537.github.io/BenkyoSuruzo/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yosuke1537.github.io/BenkyoSuruzo/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yosuke1537.github.io/BenkyoSuruzo/zh-TW/">
+<link rel="alternate" hreflang="ko" href="https://yosuke1537.github.io/BenkyoSuruzo/ko/">
+<link rel="alternate" hreflang="x-default" href="https://yosuke1537.github.io/BenkyoSuruzo/">
+
+<link rel="icon" type="image/png" href="app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="勉強するぞ">
+<meta property="og:title" content="勉強するぞ｜답을 숨기고 암기 확인 — 무료 Android 학습 앱">
+<meta property="og:description" content="勉強するぞ는 학습 앱의 영문이나 단어를 탭으로 숨겨 암기 확인을 할 수 있는 무료 Android 앱입니다. 빨간 시트처럼 답을 숨기고, 단어·문장 단위로 외웠는지 확인할 수 있습니다. 오픈소스.">
+<meta property="og:url" content="https://yosuke1537.github.io/BenkyoSuruzo/">
+<meta property="og:image" content="https://yosuke1537.github.io/BenkyoSuruzo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="勉強するぞ アプリアイコン">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="勉強するぞ｜답을 숨기고 암기 확인 — 무료 Android 학습 앱">
+<meta name="twitter:description" content="勉強するぞ는 학습 앱의 영문이나 단어를 탭으로 숨겨 암기 확인을 할 수 있는 무료 Android 앱입니다. 빨간 시트처럼 답을 숨기고, 단어·문장 단위로 외웠는지 확인할 수 있습니다. 오픈소스.">
+<meta name="twitter:image" content="https://yosuke1537.github.io/BenkyoSuruzo/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "勉強するぞ",
+  "operatingSystem": "Android",
+  "applicationCategory": "EducationalApplication",
+  "description": "学習アプリの英文や単語をタップで隠して暗記チェックできる無料のAndroidアプリ。赤シートのように答えを隠し、単語・文章単位で覚えたか確認できます。オープンソース。",
+  "image": "https://yosuke1537.github.io/BenkyoSuruzo/og-image.png",
+  "url": "https://yosuke1537.github.io/BenkyoSuruzo/",
+  "downloadUrl": "https://github.com/yosuke1537/BenkyoSuruzo/releases",
+  "softwareVersion": "1.0",
+  "author": { "@type": "Person", "name": "yosuke1537", "url": "https://github.com/yosuke1537" },
+  "screenshot": "https://yosuke1537.github.io/BenkyoSuruzo/og-image.png",
+  "featureList": ["タップで文字を隠す", "単語・文章単位のマスク", "対象アプリの指定", "多言語除外設定"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+}
+</script>
+<style>
+  :root{
+    --green:#2e9e6b; --green-dark:#24805a; --green-light:#e8f6ef;
+    --ink:#1f2933; --muted:#5c6b7a; --bg:#f7f9fb; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans TC","PingFang TC","Microsoft JhengHei","PingFang SC",sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.8}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  section{padding:56px 0}
+
+  /* 言語切替バー */
+  .langbar{position:sticky;top:0;z-index:10;display:flex;justify-content:center;
+           flex-wrap:wrap;gap:8px;padding:10px;background:rgba(255,255,255,.92);
+           backdrop-filter:blur(6px);border-bottom:1px solid #e5eaef}
+  .langbar button{border:1px solid #d8e0e7;background:#fff;color:var(--muted);
+                  border-radius:999px;padding:6px 16px;font-size:.85rem;cursor:pointer;
+                  font-family:inherit;transition:all .15s}
+  .langbar button.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+
+  /* ヒーロー */
+  .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+        color:#fff;text-align:center;padding:64px 20px 56px}
+  .hero .app-icon{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 18px;
+                  box-shadow:0 10px 26px rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.9)}
+  .hero h1{font-size:2.2rem;letter-spacing:.04em;margin-bottom:12px}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;
+             padding:4px 16px;font-size:.85rem;margin-bottom:20px}
+  .hero p{font-size:1.05rem;max-width:560px;margin:0 auto 28px;opacity:.95}
+  .btn{display:inline-block;background:#fff;color:var(--green-dark);font-weight:700;
+       text-decoration:none;padding:14px 32px;border-radius:999px;
+       box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+
+  /* ヒーロー内デモ */
+  .hero-demo{margin-top:36px}
+  .hero .demo-hint{color:rgba(255,255,255,.85);font-size:.82rem;margin-top:14px;min-height:1.4em}
+  .hero .demo-hint b{color:#fff}
+
+  h2{font-size:1.5rem;text-align:center;margin-bottom:8px}
+  .lead{text-align:center;color:var(--muted);margin-bottom:36px}
+
+  .pain{background:#fff;border-radius:var(--radius);padding:28px;text-align:center;
+        box-shadow:0 2px 12px rgba(31,41,51,.06);max-width:640px;margin:0 auto}
+  .pain p{color:var(--muted)}
+  .pain strong{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .card{background:#fff;border-radius:var(--radius);padding:26px 22px;
+        box-shadow:0 2px 12px rgba(31,41,51,.06)}
+  .card .ico{font-size:1.8rem;margin-bottom:10px}
+  .card h3{font-size:1.05rem;margin-bottom:8px}
+  .card p{font-size:.92rem;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
+  .step{background:#fff;border-radius:var(--radius);padding:26px 22px;position:relative;
+        box-shadow:0 2px 12px rgba(31,41,51,.06)}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:22px;
+                width:34px;height:34px;background:var(--green);color:#fff;border-radius:50%;
+                display:flex;align-items:center;justify-content:center;font-weight:700}
+  .step h3{font-size:1rem;margin:8px 0 6px}
+  .step p{font-size:.92rem;color:var(--muted)}
+
+  /* ===== デモ画面 ===== */
+  .demo-phone{
+    position:relative;width:300px;height:540px;margin:0 auto;
+    background:#f7f9fc;border-radius:28px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(31,41,51,.28);
+    border:1px solid rgba(255,255,255,.5);
+    text-align:left;
+  }
+  .demo-phone .bar{
+    height:36px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;font-size:.72rem;font-weight:700;color:#1f2933;
+  }
+  .demo-phone .bar .dots{letter-spacing:2px}
+  .demo-phone .card{
+    margin:14px 16px;background:#fff;border:1px solid #e5eaef;
+    border-radius:12px;padding:14px 16px;text-align:left;
+    box-shadow:none;
+  }
+  .demo-phone .label{
+    font-size:.6rem;font-weight:800;letter-spacing:.08em;color:#2563eb;
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .demo-phone .sentence{
+    font-size:.92rem;line-height:1.95;color:#1f2933;
+    font-family:Georgia,"Times New Roman",serif;
+  }
+  /* 直角の緑マスク */
+  .demo-word{
+    display:inline-block;padding:0 4px;margin:0 1px;
+    border-radius:0; /* 直角 */
+    transition:background .35s ease,color .35s ease;
+    line-height:1.5;
+    cursor:pointer;
+  }
+  .demo-word.masked{
+    background:#2e9e6b;
+    color:transparent;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+  }
+  /* フローティングボタン */
+  .demo-fab{
+    position:absolute;right:18px;bottom:72px;
+    width:54px;height:54px;border-radius:50%;border:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.25rem;font-weight:800;font-family:inherit;
+    color:#fff;cursor:pointer;
+    transition:background .3s ease,box-shadow .3s ease;
+    z-index:2;
+    touch-action:none;
+    user-select:none;
+  }
+  .demo-fab.mask{
+    background:#2e9e6b;
+    box-shadow:0 8px 20px rgba(46,158,107,.42);
+  }
+  .demo-fab.show{
+    background:#e53e3e; /* 赤い円形 */
+    box-shadow:0 8px 20px rgba(229,62,62,.42);
+  }
+  .demo-fab:active{transform:scale(.94)}
+  .demo-fab .icon{pointer-events:none}
+
+  /* FAQ */
+  .faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  details{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(31,41,51,.06);padding:0 22px}
+  summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:.98rem;
+          display:flex;align-items:center;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--green);font-weight:700;font-size:1.1rem;flex-shrink:0}
+  details[open] summary::after{content:"－"}
+  details p{padding:0 0 18px;color:var(--muted);font-size:.93rem}
+
+  .note{background:#fff8e6;border-left:6px solid #f0b429;border-radius:10px;
+        padding:20px 24px;font-size:.92rem;color:#5c4a1e;max-width:720px;margin:0 auto}
+  .note strong{display:block;margin-bottom:6px}
+
+  .cta{text-align:center;background:var(--green-light);border-radius:var(--radius);padding:44px 24px}
+  .cta h2{margin-bottom:8px}
+  .cta p{color:var(--muted);margin-bottom:22px}
+  .cta .btn{background:var(--green);color:#fff}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:32px 20px}
+  footer a{color:var(--green-dark)}
+
+  /* 練習問題 */
+  .practice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .practice-item{background:#fff;border:1px solid #e5eaef;border-radius:var(--radius);padding:20px 18px;box-shadow:0 2px 12px rgba(31,41,51,.06);text-align:left}
+  .practice-week{font-size:.72rem;font-weight:800;color:var(--green);letter-spacing:.04em;margin-bottom:8px}
+  .practice-sentence{font-size:1.02rem;line-height:1.95;color:var(--ink)}
+  .practice-hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .practice-cta{margin-top:28px;text-align:center}
+  .practice-cta p{color:var(--muted);margin-bottom:16px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* ダウンロード */
+  .install-guide{background:#fff;border-radius:var(--radius);padding:28px 24px;box-shadow:0 2px 12px rgba(31,41,51,.06);text-align:left;max-width:640px;margin:0 auto}
+  .install-guide h3{font-size:1.05rem;margin:18px 0 8px;color:var(--ink)}
+  .install-guide ol,.install-guide ul{margin:0 0 8px 22px;color:var(--ink)}
+  .install-guide li{margin:6px 0;font-size:.92rem;line-height:1.7}
+  .install-guide a{color:var(--green-dark)}
+</style>
+</head>
+<body>
+
+  <!-- 言語切替 -->
+  <nav class="langbar">
+    <button data-lang="ja">日本語</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh">简体中文</button>
+    <button data-lang="zh-TW">繁體中文</button>
+    <button data-lang="ko" class="active">한국어</button>
+  </nav>
+
+  <!-- ヒーロー -->
+  <header class="hero">
+    <img class="app-icon" src="app-icon.png" alt="勉強するぞ アプリアイコン" width="96" height="96">
+    <span class="tag" data-i18n="heroTag">Android 앱 · 무료</span>
+    <h1 data-i18n="heroTitle">勉強するぞ</h1>
+    <p data-i18n="heroSub">학습 앱 화면의 글자를 손가락으로 톡 눌러 숨기기만 하면 됩니다. 제대로 외웠는지 그 자리에서 확인할 수 있습니다.</p>
+    <a class="btn" data-i18n="heroCta" href="https://github.com/yosuke1537/BenkyoSuruzo">앱 보기 / 다운로드</a>
+
+    <!-- ヒーロー内デモ -->
+    <div class="hero-demo">
+      <div class="demo-phone" id="demoPhone">
+        <div class="bar">
+          <span>9:41</span>
+          <span class="dots">●●●</span>
+        </div>
+        <div class="card">
+          <div class="label">Complete the sentence</div>
+          <p class="sentence">
+            I'd like to
+            <span class="demo-word" data-word>book</span>
+            a room for two nights, so we can avoid the
+            <span class="demo-word" data-word>crowds</span>
+            at the station.
+          </p>
+        </div>
+        <div class="card" style="padding:12px 16px">
+          <div class="label">Your answer</div>
+          <div style="font-size:.8rem;color:#6b7a8a">Type the missing words…</div>
+        </div>
+
+        <button class="demo-fab show" id="demoFab" title="マスクモードを終了">
+          <span class="icon" id="demoFabIcon">显</span>
+        </button>
+      </div>
+
+      <p class="demo-hint" id="demoHint">
+        <b id="demoHintBold"></b> — <span id="demoHintText"></span>
+      </p>
+    </div>
+  </header>
+
+  <!-- 悩み -->
+  <section>
+    <div class="wrap">
+      <div class="pain">
+        <p><strong data-i18n="painStrong">「답이 눈에 들어와서, 외웠는지 알 수 없다」</strong><br><span data-i18n="painText">단어장이나 학습 앱에서 자꾸 답을 훔쳐보게 되지 않나요?</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 機能 -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="featuresTitle">할 수 있는 것</h2>
+      <p class="lead" data-i18n="featuresLead">평소 쓰는 학습 앱을 그대로 사용할 수 있습니다</p>
+      <div class="grid">
+        <div class="card"><div class="ico">👆</div>
+          <h3 data-i18n="f1t">탭으로 숨기기·되돌리기</h3><p data-i18n="f1p">숨기고 싶은 글자를 탭하면 초록 띠로 가려지고, 다시 탭하면 원래대로 돌아옵니다.</p></div>
+        <div class="card"><div class="ico">📝</div>
+          <h3 data-i18n="f2t">단어별·문장별</h3><p data-i18n="f2p">숨기는 단위를 '단어' 또는 '문장'으로 선택할 수 있습니다. 연습 내용에 맞게 전환하세요.</p></div>
+        <div class="card"><div class="ico">🌐</div>
+          <h3 data-i18n="f3t">숨기고 싶지 않은 언어는 남기기</h3><p data-i18n="f3p">모국어나 메뉴 글자 등 숨기고 싶지 않은 언어를 제외할 수 있습니다.</p></div>
+        <div class="card"><div class="ico">📱</div>
+          <h3 data-i18n="f4t">사용할 앱 선택</h3><p data-i18n="f4p">버튼을 표시할 앱을 지정할 수 있어, 학습 중에만 표시됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使い方 -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="stepsTitle">사용법은 3단계</h2>
+      <p class="lead" data-i18n="stepsLead">설정은 처음 한 번만</p>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="s1t">앱 설치</h3><p data-i18n="s1p">설치 후 화면의 글자를 읽기 위한 권한을 허용합니다.</p></div>
+        <div class="step"><h3 data-i18n="s2t">학습 앱 열기</h3><p data-i18n="s2p">평소 쓰는 단어 앱이나 텍스트를 엽니다.</p></div>
+        <div class="step"><h3 data-i18n="s3t">「遮」를 누르고 탭</h3><p data-i18n="s3p">화면에 뜨는 「遮」 버튼을 누르고, 숨기고 싶은 글자를 탭하기만 하면 됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 練習問題 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>이번 달 연습문제</h2>
+    <p class="lead">단어를 탭해서 숨기고, 외웠는지 확인해 보세요.</p>
+    <div class="practice-list">
+      <div class="practice-item" data-week="1">
+        <div class="practice-week">제1주</div>
+        <p class="practice-sentence">私は<span class="demo-word masked" data-word>学生</span>です。</p>
+        <p class="practice-hint">뜻: 저는 학생입니다.</p>
+      </div>
+      <div class="practice-item" data-week="2">
+        <div class="practice-week">제2주</div>
+        <p class="practice-sentence">毎朝コーヒーを<span class="demo-word masked" data-word>飲みます</span>。</p>
+        <p class="practice-hint">뜻: 매일 아침 커피를 마십니다.</p>
+      </div>
+      <div class="practice-item" data-week="3">
+        <div class="practice-week">제3주</div>
+        <p class="practice-sentence">これは<span class="demo-word masked" data-word>私の</span>本です。</p>
+        <p class="practice-hint">뜻: 이것은 제 책입니다.</p>
+      </div>
+      <div class="practice-item" data-week="4">
+        <div class="practice-week">제4주</div>
+        <p class="practice-sentence">週末に東京へ<span class="demo-word masked" data-word>行きます</span>。</p>
+        <p class="practice-hint">뜻: 주말에 도쿄에 갑니다.</p>
+      </div>
+    </div>
+    <div class="practice-cta">
+      <p>이 데모처럼, 앱을 설치하면 자신의 학습 앱 화면에서도 글자를 숨겨 암기 확인을 할 수 있습니다.</p>
+      <a class="btn" href="https://github.com/yosuke1537/BenkyoSuruzo">앱 다운로드</a>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
+      <p class="lead" data-i18n="faqLead">처음 사용하는 분을 위한 질문에 답합니다</p>
+      <div class="faq-list">
+        <details><summary data-i18n="q1">무료인가요?</summary><p data-i18n="a1">네, 무료입니다. 오픈소스(Apache License 2.0)로 공개되어 있습니다.</p></details>
+        <details><summary data-i18n="q2">어떤 앱에서 쓸 수 있나요?</summary><p data-i18n="a2">화면에 글이 표시되는 앱이라면 기본적으로 사용할 수 있습니다. 버튼을 표시할 앱을 지정할 수 있어, 학습 앱을 열었을 때만 표시됩니다.</p></details>
+        <details><summary data-i18n="q3">지원하는 Android 버전은?</summary><p data-i18n="a3">Android 8.0(API 26) 이상을 지원합니다.</p></details>
+        <details><summary data-i18n="q4">버튼이 방해될 때는?</summary><p data-i18n="a4">플로팅 버튼은 드래그로 이동할 수 있고, 위치는 기기에 저장됩니다. 대상 앱을 지정하면 평소에는 표시되지 않습니다.</p></details>
+        <details><summary data-i18n="q5">개인정보는 괜찮나요?</summary><p data-i18n="a5">화면의 글자를 읽는 권한(접근성)을 사용합니다. 비밀번호나 개인정보가 표시된 화면에서는 사용하지 마세요.</p></details>
+        <details><summary data-i18n="q6">숨기는 단위를 바꿀 수 있나요?</summary><p data-i18n="a6">네. '단어별' '문장별'로 전환할 수 있고, 숨기고 싶지 않은 언어도 제외할 수 있습니다.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 注意 -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="note">
+        <strong data-i18n="noteTitle">이용 시 주의</strong>
+        <span data-i18n="noteText">이 앱은 화면에 표시된 글자를 읽는 권한(접근성)을 사용합니다. 개인정보나 비밀번호 등 보여주고 싶지 않은 정보가 표시된 화면에서는 사용하지 마세요. 지원 환경은 Android 8.0 이상입니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2 data-i18n="ctaTitle">오늘부터 답을 숨기고 공부하세요</h2>
+        <p data-i18n="ctaText">무료 · 오픈소스(Apache License 2.0)</p>
+        <a class="btn" data-i18n="ctaBtn" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub에서 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ダウンロード -->
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <h2>다운로드 및 설치</h2>
+    <p class="lead">Android 8.0 이상의 스마트폰에서 사용할 수 있습니다. 기술 지식이 필요 없습니다.</p>
+    <div style="text-align:center;margin:22px 0 28px">
+      <a class="btn" href="https://yosuke1537.github.io/BenkyoSuruzo/releases/download/v0.1.0/app-arm64-v8a-release.apk">APK 다운로드</a>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:12px">구형 기기(32bit)는 <a href="https://yosuke1537.github.io/BenkyoSuruzo/releases/download/v0.1.0/app-armeabi-v7a-release.apk">이쪽(armeabi-v7a)</a></p>
+    </div>
+    <div class="install-guide">
+      <h3>설치 방법</h3>
+      <ol>
+        <li>위 버튼에서 APK를 다운로드합니다.</li>
+        <li>다운로드한 파일을 탭합니다(화면 알림 또는 「파일」 앱의 「다운로드」 폴더).</li>
+        <li>「출처를 알 수 없는 앱 설치 허용」이 표시되면 허용합니다.</li>
+        <li>「설치」를 탭하면 완료됩니다.</li>
+      </ol>
+      <h3>주의사항</h3>
+      <ul>
+        <li>Android 8.0(API 26) 이상이 필요합니다.</li>
+        <li>첫 실행 시 「접근성」 권한을 요청합니다(화면 글자를 숨기기 위해 사용).</li>
+        <li>비밀번호나 개인정보가 표시된 화면에서는 사용하지 마세요.</li>
+        <li>삼성 「자동 차단(Auto Blocker)」이 켜져 있으면 설치가 차단될 수 있습니다. 설정에서 잠시 꺼주세요.</li>
+        <li>Google Play Protect가 「알 수 없는 앱」이라고 경고할 수 있지만, 본 앱은 오픈소스(Apache License 2.0)이며 소스 코드는 GitHub에 공개되어 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <span data-i18n="footText">勉強するぞ — </span>
+    <a data-i18n="footLink" href="https://github.com/yosuke1537/BenkyoSuruzo">GitHub 저장소</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/issues">Issues</a> · <a href="https://github.com/yosuke1537/BenkyoSuruzo/discussions">💬 フィードバック</a>
+  </footer>
+
+<script>
+const PAGE_LANG = "ko";
+const I18N = {
+  ja: {
+    pageTitle:"勉強するぞ｜答えを隠して暗記できるAndroid学習アプリ",
+    heroTag:"Android アプリ・無料",
+    heroTitle:"勉強するぞ",
+    heroSub:"勉強アプリの画面の文字を、指でトンと隠すだけ。ちゃんと覚えているか、その場でチェックできます。",
+    heroCta:"アプリを見る / ダウンロード",
+    painStrong:"「答えが目に入ってしまって、覚えられているか分からない」",
+    painText:"単語帳や学習アプリで、つい答えをチラ見してしまう…そんな経験はありませんか？",
+    featuresTitle:"できること",
+    featuresLead:"いつもの学習アプリを、そのまま使えます",
+    f1t:"タップで隠す・戻す", f1p:"隠したい文字をタップすると緑の帯で隠れ、もう一度タップすると元に戻ります。",
+    f2t:"単語ごと／文章ごと", f2p:"隠す単位を「単語」か「文章」から選べます。練習内容に合わせて切り替え。",
+    f3t:"隠したくない言語は残す", f3p:"母語やメニューの文字など、隠したくない言語を除外できます。",
+    f4t:"使うアプリを選べる", f4p:"ボタンを表示するアプリを指定できるので、学習中だけ邪魔になりません。",
+    stepsTitle:"使い方は 3 ステップ", stepsLead:"設定は最初の一度だけ",
+    s1t:"アプリを入れる", s1p:"インストール後、画面の文字を読み取るための許可を与えます。",
+    s2t:"勉強アプリを開く", s2p:"いつも使っている単語アプリやテキストを開きます。",
+    s3t:"「遮」を押してタップ", s3p:"画面に出る「遮」ボタンを押し、隠したい文字をタップするだけ。",
+    demoHintAuto:"自動再生中",
+    demoHintManual:"マスク中（手動）",
+    demoHintOff:"表示中（「遮」）",
+    demoHintTip:"ボタンを押すとモードを切り替えできます",
+    demoHintTipManual:"単語をタップして隠す／戻す",
+    demoHintTipOff:"ボタンを押すとマスクモードに戻ります",
+    faqTitle:"よくある質問", faqLead:"はじめての方向けの疑問にお答えします",
+    q1:"無料ですか？", a1:"はい、無料です。オープンソース（Apache License 2.0）で公開されています。",
+    q2:"どんなアプリで使えますか？", a2:"画面に文字が表示されるアプリなら基本的に使えます。ボタンを表示するアプリを指定できるので、学習アプリを開いているときだけ表示できます。",
+    q3:"対応しているAndroidのバージョンは？", a3:"Android 8.0（API 26）以上に対応しています。",
+    q4:"ボタンが邪魔なときは？", a4:"フローティングボタンはドラッグで移動でき、位置は端末に記憶されます。対象アプリを絞れば、普段は表示されません。",
+    q5:"個人情報は大丈夫？", a5:"画面の文字を読み取る許可（アクセシビリティ）を使います。パスワードや個人情報が表示された画面では使わないでください。",
+    q6:"隠す単位は変えられますか？", a6:"はい。「単語ごと」「文章ごと」を切り替えられ、隠したくない言語も除外できます。",
+    noteTitle:"ご利用にあたって",
+    noteText:"このアプリは、画面に表示された文字を読み取る許可（アクセシビリティ）を使います。個人情報やパスワードなど、見せたくない情報が表示された画面では使わないでください。対応環境は Android 8.0 以上です。",
+    ctaTitle:"今日から、答えを隠して勉強しよう",
+    ctaText:"無料・オープンソース（Apache License 2.0）",
+    ctaBtn:"GitHub で見る",
+    footText:"勉強するぞ — ", footLink:"GitHub リポジトリ"
+  },
+  en: {
+    pageTitle:"BenkyoSuruzo — Hide the answer, really memorize it",
+    heroTag:"Android app · Free",
+    heroTitle:"BenkyoSuruzo",
+    heroSub:"Just tap the words on your study app's screen to hide them. Check right there whether you really remember.",
+    heroCta:"View app / Download",
+    painStrong:"\"The answer is right in front of me — I can't tell if I actually remember it.\"",
+    painText:"Ever caught yourself sneaking a peek at the answer in a flashcard app?",
+    featuresTitle:"What it does",
+    featuresLead:"Works with the study apps you already use",
+    f1t:"Tap to hide, tap to reveal", f1p:"Tap the text you want to hide and a green bar covers it. Tap again to bring it back.",
+    f2t:"By word or by sentence", f2p:"Choose whether to hide one word at a time or a whole sentence. Switch to match your practice.",
+    f3t:"Keep the languages you don't want hidden", f3p:"Exclude your native language or menu text so only what you're studying gets covered.",
+    f4t:"Choose which apps it works in", f4p:"Pick the apps where the button appears, so it never gets in the way outside of study time.",
+    stepsTitle:"Three steps to get started", stepsLead:"You only set it up once",
+    s1t:"Install the app", s1p:"After installing, grant permission to read text on the screen.",
+    s2t:"Open your study app", s2p:"Open the flashcard or textbook app you normally use.",
+    s3t:"Tap \"遮\" then tap text", s3p:"Press the floating \"遮\" button, then tap the words you want to hide.",
+    demoHintAuto:"Auto-playing",
+    demoHintManual:"Masked (manual)",
+    demoHintOff:"Shown (\"遮\")",
+    demoHintTip:"Press the button to switch modes",
+    demoHintTipManual:"Tap words to hide or reveal them",
+    demoHintTipOff:"Press the button to return to mask mode",
+    faqTitle:"FAQ", faqLead:"Answers to common questions from first-time users",
+    q1:"Is it free?", a1:"Yes, it's free and open source (Apache License 2.0).",
+    q2:"Which apps can I use it with?", a2:"Basically any app that displays text. You can specify which apps show the button, so it only appears while your study app is open.",
+    q3:"Which Android versions are supported?", a3:"Android 8.0 (API 26) and later.",
+    q4:"What if the button gets in the way?", a4:"You can drag the floating button to move it, and its position is remembered on your device. Restrict the target apps and it won't show up normally.",
+    q5:"Is my personal data safe?", a5:"The app uses accessibility permission to read text on the screen. Don't use it on screens showing passwords or personal information.",
+    q6:"Can I change how much gets hidden?", a6:"Yes. You can switch between hiding by word and by sentence, and exclude languages you don't want hidden.",
+    noteTitle:"Before you use it",
+    noteText:"This app uses accessibility permission to read text displayed on the screen. Please don't use it on screens showing personal information, passwords, or anything you don't want seen. Requires Android 8.0 or later.",
+    ctaTitle:"Start hiding the answers today",
+    ctaText:"Free and open source (Apache License 2.0)",
+    ctaBtn:"View on GitHub",
+    footText:"BenkyoSuruzo — ", footLink:"GitHub repository"
+  },
+  zh: {
+    pageTitle:"勉強するぞ — 遮住答案，真正记住",
+    heroTag:"安卓应用 · 免费",
+    heroTitle:"勉強するぞ",
+    heroSub:"在学习应用的画面上，用手指轻轻一点就能把文字遮住。当场检验自己是不是真的记住了。",
+    heroCta:"查看应用 / 下载",
+    painStrong:"“答案就在眼前，根本不知道自己有没有记住。”",
+    painText:"用单词卡或学习应用时，是不是也忍不住偷看一眼答案？",
+    featuresTitle:"它能做什么",
+    featuresLead:"直接配合你常用的学习应用使用",
+    f1t:"点一下遮住，再点一下恢复", f1p:"点一下想遮住的文字，就会被绿色色块盖住；再点一下即可恢复。",
+    f2t:"按单词／按句子", f2p:"可以选择一次遮住一个单词还是一整句，按练习内容随时切换。",
+    f3t:"保留不想遮住的语言", f3p:"可以排除母语或菜单文字，只遮住正在学习的内容。",
+    f4t:"指定在哪些应用中显示", f4p:"可以指定显示按钮的应用，不在学习时就不会打扰你。",
+    stepsTitle:"三步即可开始", stepsLead:"只需在第一次使用时设置",
+    s1t:"安装应用", s1p:"安装后，授予读取屏幕文字的权限。",
+    s2t:"打开学习应用", s2p:"打开你平时用的单词卡或教材应用。",
+    s3t:"按“遮”再点文字", s3p:"按下画面上的“遮”按钮，然后点一下想遮住的文字即可。",
+    demoHintAuto:"自动播放中",
+    demoHintManual:"已遮住（手动）",
+    demoHintOff:"已显示（“遮”）",
+    demoHintTip:"点击按钮可切换模式",
+    demoHintTipManual:"点击单词可遮住／恢复",
+    demoHintTipOff:"点击按钮返回遮罩模式",
+    faqTitle:"常见问题", faqLead:"为初次使用的你解答疑问",
+    q1:"免费吗？", a1:"是的，免费。以开源方式发布（Apache License 2.0）。",
+    q2:"可以在哪些应用中使用？", a2:"只要应用画面上显示文字，基本都可以使用。可以指定显示按钮的应用，因此只会在学习应用打开时出现。",
+    q3:"支持哪些安卓版本？", a3:"支持 Android 8.0（API 26）及以上版本。",
+    q4:"按钮挡住画面怎么办？", a4:"悬浮按钮可以拖动，位置会保存在设备上。限定目标应用后，平时就不会显示。",
+    q5:"个人信息安全吗？", a5:"应用会使用无障碍权限读取屏幕上的文字。请勿在显示密码或个人信息的画面上使用。",
+    q6:"可以改变遮住的范围吗？", a6:"可以。可以在“按单词”“按句子”之间切换，也可以排除不想遮住的语言。",
+    noteTitle:"使用须知",
+    noteText:"本应用会使用无障碍权限读取屏幕上显示的文字。请勿在显示个人信息、密码等不想被看到的画面上使用。运行环境为 Android 8.0 以上。",
+    ctaTitle:"从今天开始，遮住答案来学习吧",
+    ctaText:"免费 · 开源（Apache License 2.0）",
+    ctaBtn:"在 GitHub 查看",
+    footText:"勉強するぞ — ", footLink:"GitHub 仓库"
+  },
+  "zh-TW": {
+    pageTitle:"勉強するぞ — 遮住答案，真正記住",
+    heroTag:"Android 應用程式 · 免費",
+    heroTitle:"勉強するぞ",
+    heroSub:"在學習應用程式的畫面上，用手指輕輕一點就能把文字遮住。當場檢驗自己是不是真的記住了。",
+    heroCta:"查看應用程式 / 下載",
+    painStrong:"「答案就在眼前，根本不知道自己有沒有記住。」",
+    painText:"用單字卡或學習應用程式時，是不是也忍不住偷看一眼答案？",
+    featuresTitle:"它能做什麼",
+    featuresLead:"直接搭配你常用的學習應用程式使用",
+    f1t:"點一下遮住，再點一下恢復", f1p:"點一下想遮住的文字，就會被綠色色塊蓋住；再點一下即可恢復。",
+    f2t:"按單字／按句子", f2p:"可以選擇一次遮住一個單字或一整句，依練習內容隨時切換。",
+    f3t:"保留不想遮住的語言", f3p:"可以排除母語或選單文字，只遮住正在學習的內容。",
+    f4t:"指定在哪些應用程式中顯示", f4p:"可以指定顯示按鈕的應用程式，不在學習時就不會打擾你。",
+    stepsTitle:"三步就能開始", stepsLead:"只需在第一次使用時設定",
+    s1t:"安裝應用程式", s1p:"安裝後，授予讀取螢幕文字的權限。",
+    s2t:"開啟學習應用程式", s2p:"開啟你平常使用的單字卡或教材應用程式。",
+    s3t:"按「遮」再點文字", s3p:"按下畫面上的「遮」按鈕，然後點一下想遮住的文字即可。",
+    demoHintAuto:"自動播放中",
+    demoHintManual:"已遮住（手動）",
+    demoHintOff:"已顯示（「遮」）",
+    demoHintTip:"點擊按鈕可切換模式",
+    demoHintTipManual:"點擊單字可遮住／恢復",
+    demoHintTipOff:"點擊按鈕返回遮罩模式",
+    faqTitle:"常見問題", faqLead:"為初次使用的你解答疑問",
+    q1:"免費嗎？", a1:"是的，免費。以開源方式發布（Apache License 2.0）。",
+    q2:"可以在哪些應用程式中使用？", a2:"只要應用程式畫面上顯示文字，基本上都可以使用。可以指定顯示按鈕的應用程式，因此只會在學習應用程式開啟時出現。",
+    q3:"支援哪些 Android 版本？", a3:"支援 Android 8.0（API 26）以上版本。",
+    q4:"按鈕擋住畫面怎麼辦？", a4:"懸浮按鈕可以拖曳，位置會儲存在裝置上。限定目標應用程式後，平時就不會顯示。",
+    q5:"個人資訊安全嗎？", a5:"應用程式會使用無障礙權限讀取螢幕上的文字。請勿在顯示密碼或個人資訊的畫面上使用。",
+    q6:"可以改變遮住的範圍嗎？", a6:"可以。可以在「按單字」「按句子」之間切換，也可以排除不想遮住的語言。",
+    noteTitle:"使用須知",
+    noteText:"本應用程式會使用無障礙權限讀取螢幕上顯示的文字。請勿在顯示個人資訊、密碼等不想被看到的畫面上使用。執行環境為 Android 8.0 以上。",
+    ctaTitle:"從今天開始，遮住答案來學習吧",
+    ctaText:"免費 · 開源（Apache License 2.0）",
+    ctaBtn:"在 GitHub 查看",
+    footText:"勉強するぞ — ", footLink:"GitHub 儲存庫"
+  }
+  ko: {
+    pageTitle:"勉強するぞ｜답을 숨기고 암기 확인 — 무료 Android 학습 앱",
+    heroTag:"Android 앱 · 무료",
+    heroTitle:"勉強するぞ",
+    heroSub:"학습 앱 화면의 글자를 손가락으로 톡 눌러 숨기기만 하면 됩니다. 제대로 외웠는지 그 자리에서 확인할 수 있습니다.",
+    heroCta:"앱 보기 / 다운로드",
+    painStrong:"「답이 눈에 들어와서, 외웠는지 알 수 없다」",
+    painText:"단어장이나 학습 앱에서 자꾸 답을 훔쳐보게 되지 않나요?",
+    featuresTitle:"할 수 있는 것",
+    featuresLead:"평소 쓰는 학습 앱을 그대로 사용할 수 있습니다",
+    f1t:"탭으로 숨기기·되돌리기",
+    f1p:"숨기고 싶은 글자를 탭하면 초록 띠로 가려지고, 다시 탭하면 원래대로 돌아옵니다.",
+    f2t:"단어별·문장별",
+    f2p:"숨기는 단위를 '단어' 또는 '문장'으로 선택할 수 있습니다. 연습 내용에 맞게 전환하세요.",
+    f3t:"숨기고 싶지 않은 언어는 남기기",
+    f3p:"모국어나 메뉴 글자 등 숨기고 싶지 않은 언어를 제외할 수 있습니다.",
+    f4t:"사용할 앱 선택",
+    f4p:"버튼을 표시할 앱을 지정할 수 있어, 학습 중에만 표시됩니다.",
+    stepsTitle:"사용법은 3단계",
+    stepsLead:"설정은 처음 한 번만",
+    s1t:"앱 설치",
+    s1p:"설치 후 화면의 글자를 읽기 위한 권한을 허용합니다.",
+    s2t:"학습 앱 열기",
+    s2p:"평소 쓰는 단어 앱이나 텍스트를 엽니다.",
+    s3t:"「遮」를 누르고 탭",
+    s3p:"화면에 뜨는 「遮」 버튼을 누르고, 숨기고 싶은 글자를 탭하기만 하면 됩니다.",
+    demoHintAuto:"자동 재생 중",
+    demoHintManual:"마스크 중(수동)",
+    demoHintOff:"표시 중(「遮」)",
+    demoHintTip:"버튼을 누르면 모드를 전환할 수 있습니다",
+    demoHintTipManual:"단어를 탭해서 숨기기/되돌리기",
+    demoHintTipOff:"버튼을 누르면 마스크 모드로 돌아갑니다",
+    faqTitle:"자주 묻는 질문",
+    faqLead:"처음 사용하는 분을 위한 질문에 답합니다",
+    q1:"무료인가요?",
+    a1:"네, 무료입니다. 오픈소스(Apache License 2.0)로 공개되어 있습니다.",
+    q2:"어떤 앱에서 쓸 수 있나요?",
+    a2:"화면에 글이 표시되는 앱이라면 기본적으로 사용할 수 있습니다. 버튼을 표시할 앱을 지정할 수 있어, 학습 앱을 열었을 때만 표시됩니다.",
+    q3:"지원하는 Android 버전은?",
+    a3:"Android 8.0(API 26) 이상을 지원합니다.",
+    q4:"버튼이 방해될 때는?",
+    a4:"플로팅 버튼은 드래그로 이동할 수 있고, 위치는 기기에 저장됩니다. 대상 앱을 지정하면 평소에는 표시되지 않습니다.",
+    q5:"개인정보는 괜찮나요?",
+    a5:"화면의 글자를 읽는 권한(접근성)을 사용합니다. 비밀번호나 개인정보가 표시된 화면에서는 사용하지 마세요.",
+    q6:"숨기는 단위를 바꿀 수 있나요?",
+    a6:"네. '단어별' '문장별'로 전환할 수 있고, 숨기고 싶지 않은 언어도 제외할 수 있습니다.",
+    noteTitle:"이용 시 주의",
+    noteText:"이 앱은 화면에 표시된 글자를 읽는 권한(접근성)을 사용합니다. 개인정보나 비밀번호 등 보여주고 싶지 않은 정보가 표시된 화면에서는 사용하지 마세요. 지원 환경은 Android 8.0 이상입니다.",
+    ctaTitle:"오늘부터 답을 숨기고 공부하세요",
+    ctaText:"무료 · 오픈소스(Apache License 2.0)",
+    ctaBtn:"GitHub에서 보기",
+    footText:"勉強するぞ — ",
+    footLink:"GitHub 저장소",
+  },
+};
+
+const LANG_ATTR = { ja:"ja", en:"en", zh:"zh-CN", "zh-TW":"zh-TW" };
+
+function setLang(lang){
+  const dict = I18N[lang];
+  if(!dict) return;
+  window.__currentLang = lang;
+  document.documentElement.lang = LANG_ATTR[lang] || lang;
+  document.title = dict.pageTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  const LANG_HREF = { ja: "/BenkyoSuruzo/", en: "/BenkyoSuruzo/en/", zh: "/BenkyoSuruzo/zh/", "zh-TW": "/BenkyoSuruzo/zh-TW/" };
+document.querySelectorAll(".langbar button").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+  if(window.__demoRender) window.__demoRender();
+  try { localStorage.setItem("benkyo_lang", lang); } catch(e) {}
+}
+
+document.querySelectorAll(".langbar button").forEach(b => {
+  b.addEventListener("click", () => { window.location.href = LANG_HREF[b.dataset.lang]; });
+});
+
+/* ===== デモアニメーション制御 ===== */
+(function(){
+  const phone    = document.getElementById("demoPhone");
+  const fab      = document.getElementById("demoFab");
+  const fabIcon  = document.getElementById("demoFabIcon");
+  const words    = document.querySelectorAll("#demoPhone [data-word]");
+  const hintBold = document.getElementById("demoHintBold");
+  const hintText = document.getElementById("demoHintText");
+  const AUTO_MS  = 2400;
+
+  // mode: "show" = 显（マスクモードON / 単語タップ有効）
+  //       "mask" = 遮（マスクモードOFF / 単語タップ無効）
+  let mode       = "show";
+  let auto       = true;    // 自動再生中か
+  let maskedAll  = false;   // 自動再生の現在状態
+  let timer      = null;
+
+  function applyVisual(){
+    const isShow = (mode === "show");
+    fab.classList.toggle("show", isShow);
+    fab.classList.toggle("mask", !isShow);
+    fabIcon.textContent = isShow ? "显" : "遮";
+    const label = isShow ? "マスクモードを終了" : "マスクモード";
+    fab.title = label;
+    fab.setAttribute("aria-label", label);
+  }
+
+  function applyWords(){
+    if(mode === "mask"){
+      words.forEach(w => w.classList.remove("masked"));
+    } else if(auto){
+      words.forEach(w => w.classList.toggle("masked", maskedAll));
+    }
+    // mode==="show" かつ手動の場合は個別状態を保持
+  }
+
+  function applyHint(){
+    const d = I18N[window.__currentLang || "ja"] || I18N.ja;
+    let boldKey, tipKey;
+    if(mode === "mask"){
+      boldKey = "demoHintOff";
+      tipKey  = "demoHintTipOff";
+    } else if(auto){
+      boldKey = "demoHintAuto";
+      tipKey  = "demoHintTip";
+    } else {
+      boldKey = "demoHintManual";
+      tipKey  = "demoHintTipManual";
+    }
+    hintBold.textContent = d[boldKey] || "";
+    hintText.textContent = d[tipKey]  || "";
+  }
+
+  function renderAll(){
+    applyVisual();
+    applyWords();
+    applyHint();
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    if(!auto) return;
+    timer = setTimeout(() => {
+      maskedAll = !maskedAll;
+      applyWords();
+      schedule();
+    }, AUTO_MS);
+  }
+
+  // ボタン：モード切替
+  function toggleMode(){
+    if(mode === "show"){
+      // 显 → 遮：マスクモード終了、自動再生停止、全マスク解除
+      mode = "mask";
+      auto = false;
+      clearTimeout(timer);
+      maskedAll = false;
+    } else {
+      // 遮 → 显：マスクモード開始、自動再生再開
+      mode = "show";
+      auto = true;
+      maskedAll = false;
+    }
+    renderAll();
+    if(auto) schedule();
+  }
+
+  // 単語タップ：显（マスクモードON）のときだけ有効
+  words.forEach(w => {
+    w.addEventListener("click", () => {
+      if(mode !== "show") return;
+      // 自動再生中なら手動に切り替えて停止
+      if(auto){
+        auto = false;
+        clearTimeout(timer);
+      }
+      w.classList.toggle("masked");
+      applyHint();
+    });
+  });
+
+  /* --- フローティングボタンのドラッグ --- */
+  let dragging = false, moved = false;
+  let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+  fab.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    const pr = phone.getBoundingClientRect();
+    const br = fab.getBoundingClientRect();
+    startLeft = br.left - pr.left;
+    startTop  = br.top  - pr.top;
+    fab.style.right  = "auto";
+    fab.style.bottom = "auto";
+    fab.style.left = startLeft + "px";
+    fab.style.top  = startTop  + "px";
+    try { fab.setPointerCapture(e.pointerId); } catch(err){}
+  });
+
+  fab.addEventListener("pointermove", (e) => {
+    if(!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+    const pr = phone.getBoundingClientRect();
+    let nl = startLeft + dx;
+    let nt = startTop  + dy;
+    nl = Math.max(0, Math.min(nl, pr.width  - fab.offsetWidth));
+    nt = Math.max(0, Math.min(nt, pr.height - fab.offsetHeight));
+    fab.style.left = nl + "px";
+    fab.style.top  = nt + "px";
+  });
+
+  fab.addEventListener("pointerup", (e) => {
+    if(!dragging) return;
+    dragging = false;
+    try { fab.releasePointerCapture(e.pointerId); } catch(err){}
+  });
+
+  fab.addEventListener("click", () => {
+    if(moved){ moved = false; return; }
+    toggleMode();
+  });
+
+  // 言語切替時のヒント更新用
+  window.__demoRender = function(){ applyHint(); };
+
+  // 初期化：デフォルトは自动再生 + 「显」固定
+  mode = "show";
+  auto = true;
+  maskedAll = false;
+  renderAll();
+  schedule();
+})();
+
+setLang(PAGE_LANG);
+</script>
+
+<script>
+(function(){
+  var day = new Date().getDate();
+  var currentWeek = Math.min(Math.floor((day - 1) / 7) + 1, 4);
+  document.querySelectorAll(".practice-item").forEach(function(el){
+    el.style.display = (parseInt(el.dataset.week, 10) === currentWeek) ? "" : "none";
+  });
+})();
+document.querySelectorAll(".practice-sentence [data-word]").forEach(function(w){
+  w.addEventListener("click", function(){ w.classList.toggle("masked"); });
+});
+</script>
+</body>
+</html>
